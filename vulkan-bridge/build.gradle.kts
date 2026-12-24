@@ -9,10 +9,10 @@ plugins {
 
 
 dependencies {
-    // Isolated: VulkanMod compileOnly only (plan V4.0 §3.2). May not resolve in
-    // sandboxes without Modrinth maven access — this is expected and non-fatal
-    // for :core/:api/:api consumers.
-    compileOnly(libs.vulkanmod)
+    // Isolated by design: the bridge NEVER imports VulkanMod classes (runtime
+    // version gating is string-based in VulkanBridgeModule), so the module
+    // resolves with zero external dependencies. Version compat lives in
+    // gradle/libs.versions.toml and docs/compat_notes.md.
 }
 
 tasks.withType<JavaCompile>().configureEach {

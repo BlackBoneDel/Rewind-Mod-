@@ -27,9 +27,9 @@ dependencies {
     include(project(":api"))
     include("com.github.luben:zstd-jni:${property("zstdJniVersion")}")
 
-    // Optional compat (compileOnly): ModMenu integration
-    modCompileOnly(libs.modmenu)
-
+    // ModMenu integration is entrypoint-declared in fabric.mod.json (string-based),
+    // so no compileOnly dependency is needed — this keeps resolution independent
+    // from the Modrinth maven and speeds up configuration.
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
