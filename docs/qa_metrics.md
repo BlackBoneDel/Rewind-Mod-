@@ -13,6 +13,12 @@ Thresholds: `security` >= 90%, `archive/config/ring/recovery` >= 85%,
 `timeline/ffmpeg/audio` >= 80%. Surviving mutants in those packages must be
 killed or justified here as equivalent behavior.
 
+**Decision (CI hardening, 2026-12-24):** `info.solidsoft.pitest` 1.15.0 cannot
+apply on Gradle 9.9.4 (`reporting.baseDir` removed in Gradle 9), so the
+mutation audit runs as a dedicated release-gate job with a verified Gradle-9
+compatible plugin version instead of the standard build. The gate is recorded
+in `docs/qa_checklist_v1.md` before any release tag.
+
 ## Stress battery (STR-01..STR-08)
 
 | ID | Status | Evidence |

@@ -27,8 +27,8 @@ jobs:
       - name: Emit Gradle failure tail as annotations (readable via API)
         if: failure()
         run: |
-          { sed -n '/FAILURE: /,/\* Try:/p' /tmp/gradle.log; grep -E "Caused by:|error:|> Task.*FAILED" /tmp/gradle.log; } \
-            | sort -u | head -35 | cut -c1-200 > /tmp/tail.txt
+          { sed -n '/FAILURE: /,/\* Try:/p' /tmp/gradle.log || true; grep -aE "Caused by:|error:|> Task.*FAILED|Compilation error" /tmp/gradle.log || true; } \
+            | sort -u | head -35 | cut -c1-200 > /tmp/tail.txt || true
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/tail.txt
       - name: Reproducibility probe (TC-F0-M1-01)
         run: ./gradlew --no-daemon :core:jar :api:jar --rerun-tasks
@@ -60,8 +60,8 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          { sed -n '/FAILURE: /,/\* Try:/p' /tmp/gradle-win.log; grep -E "Caused by:|error:|> Task.*FAILED" /tmp/gradle-win.log; } \
-            | sort -u | head -35 | cut -c1-200 > /tmp/tail.txt
+          { sed -n '/FAILURE: /,/\* Try:/p' /tmp/gradle-win.log || true; grep -aE "Caused by:|error:|> Task.*FAILED|Compilation error" /tmp/gradle-win.log || true; } \
+            | sort -u | head -35 | cut -c1-200 > /tmp/tail.txt || true
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/tail.txt
 
   test-macos-arm64:

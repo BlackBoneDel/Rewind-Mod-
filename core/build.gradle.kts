@@ -1,15 +1,14 @@
 /*
  * :core — pure Java 21. Zero Minecraft / LWJGL imports (enforced by ArchAntiCheatTest).
  */
-import info.solidsoft.pitest.gradle.PitestPluginExtension
-
 plugins {
     `java-library`
-    // PITest (STRONGER) is a release-audit tool, not a CI gate: the 1.15.x
-    // gradle plugin still references reporting.baseDir (removed in Gradle 9),
-    // so it is applied only when -PwithPitest is set. CI/test builds skip it.
-    alias(libs.plugins.pitest) apply false
 }
+
+// NOTE (M5.1): PITest mutation auditing is a release-gate run separately with
+// a Gradle-9-compatible plugin version once verified; it is intentionally NOT
+// wired into the standard build (info.solidsoft.pitest 1.15.0 cannot apply on
+// Gradle 9.9.4 — reporting.baseDir was removed). See docs/qa_metrics.md.
 
 java {
     toolchain {
@@ -58,16 +57,4 @@ val harnessTest by tasks.registering(JavaExec::class) {
 
 tasks.named("check") {
     dependsOn(harnessTest)
-}
-
-if (providers.gradleProperty("withPitest").isPresent) {
-    apply(plugin = "info.solidsoft.pitest")
-    // Mutation thresholds live in docs/qa_metrics.md:
-    // security >= 90%, archive/config/ring/recovery >= 85%, timeline/ffmpeg/audio >= 80%.
-    configure<PitestPluginExtension> {
-        targetClasses = listOf("dev.rewind.core.*")
-        targetTests = listOf("dev.rewind.core.**.*Test")
-        mutators = setOf("STRONGER")
-        verbose = false
-    }
 }
