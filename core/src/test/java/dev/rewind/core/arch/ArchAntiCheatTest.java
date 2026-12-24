@@ -33,8 +33,11 @@ class ArchAntiCheatTest {
                 .check(classes);
         noClasses().that().haveSimpleNameNotEndingWith("Test").should()
                 .dependOnClassesThat()
-                .haveNameMatching(".*(Connection|PacketDecoder|PacketEncoder|"
-                        + "ClientCommonPacketListenerImpl).*").check(classes);
+                // anchored to REAL network classes so our own enums
+                // (e.g. LiveFreecamGuard$ConnectionState) never false-positive
+                .haveNameMatching(".*(ClientConnection|ClientCommonPacketListenerImpl|"
+                        + "ClientPlayNetworkHandler|PacketDecoder|PacketEncoder)$")
+                .check(classes);
     }
 
     @Test

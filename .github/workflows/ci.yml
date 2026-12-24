@@ -40,10 +40,9 @@ jobs:
         run: |
           for f in core/build/test-results/test/*.xml api/build/test-results/test/*.xml; do
             [ -f "$f" ] || continue
-            sed -n 's/.*<failure message="\([^"]*\)".*/REASON \1/p' "$f" | tr '\\n' ' ' | head -c 3000
-            echo
+            sed -n 's/.*<failure message="\(.\{0,900\}\)".*/REASON \1/p' "$f"
             sed -n 's/.*<testcase name="\([^"]*\)" classname="\([^"]*\)".*/CASE \2.\1/p' "$f"
-          done | head -60 > /tmp/junit.txt || true
+          done | head -70 > /tmp/junit.txt || true
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/junit.txt
 
       - name: Reproducibility probe (TC-F0-M1-01)
@@ -88,10 +87,9 @@ jobs:
         run: |
           for f in core/build/test-results/test/*.xml api/build/test-results/test/*.xml; do
             [ -f "$f" ] || continue
-            sed -n 's/.*<failure message="\([^"]*\)".*/REASON \1/p' "$f" | tr '\\n' ' ' | head -c 3000
-            echo
+            sed -n 's/.*<failure message="\(.\{0,900\}\)".*/REASON \1/p' "$f"
             sed -n 's/.*<testcase name="\([^"]*\)" classname="\([^"]*\)".*/CASE \2.\1/p' "$f"
-          done | head -60 > /tmp/junit.txt || true
+          done | head -70 > /tmp/junit.txt || true
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/junit.txt
 
 
