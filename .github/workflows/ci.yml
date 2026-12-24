@@ -27,7 +27,8 @@ jobs:
       - name: Emit Gradle failure tail as annotations (readable via API)
         if: failure()
         run: |
-          tail -120 /tmp/gradle.log | grep -v "Download\|Downloading" | tail -40 | cut -c1-200 > /tmp/tail.txt
+          { sed -n '/FAILURE: /,/\* Try:/p' /tmp/gradle.log; grep -E "Caused by:|error:|> Task.*FAILED" /tmp/gradle.log; } \
+            | sort -u | head -35 | cut -c1-200 > /tmp/tail.txt
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/tail.txt
       - name: Reproducibility probe (TC-F0-M1-01)
         run: ./gradlew --no-daemon :core:jar :api:jar --rerun-tasks
@@ -59,7 +60,8 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          tail -120 /tmp/gradle-win.log | grep -v "Download\|Downloading" | tail -40 | cut -c1-200 > /tmp/tail.txt
+          { sed -n '/FAILURE: /,/\* Try:/p' /tmp/gradle-win.log; grep -E "Caused by:|error:|> Task.*FAILED" /tmp/gradle-win.log; } \
+            | sort -u | head -35 | cut -c1-200 > /tmp/tail.txt
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/tail.txt
 
   test-macos-arm64:
