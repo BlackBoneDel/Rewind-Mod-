@@ -49,9 +49,9 @@ jobs:
         run: ./gradlew --no-daemon :core:jar :api:jar --rerun-tasks
       - name: Publish artifact manifest + fabric.mod.json as annotations
         run: |
-          echo "::error title=ARTIFACT-MANIFEST::$(sha256sum core/build/libs/*.jar api/build/libs/*.jar fabric-client/build/libs/*.jar 2>/dev/null | tr '\n' ' | ')"
-          echo "::error title=FABRIC.MOD.JSON::$(unzip -p $(ls fabric-client/build/libs/*.jar | grep -v sources | head -1) fabric.mod.json | tr -d '\n' | head -c 1500)"
-          echo "::error title=MOD-JAR-CONTENTS::$(unzip -l $(ls fabric-client/build/libs/*.jar | grep -v sources | head -1) | tail -n +4 | head -40 | tr '\n' ' ')" 
+          echo "::notice title=ARTIFACT-MANIFEST::$(sha256sum core/build/libs/*.jar api/build/libs/*.jar fabric-client/build/libs/*.jar 2>/dev/null | tr '\n' ' | ')"
+          echo "::notice title=FABRIC.MOD.JSON::$(unzip -p $(ls fabric-client/build/libs/*.jar | grep -v sources | head -1) fabric.mod.json | tr -d '\n' | head -c 1500)"
+          echo "::notice title=MOD-JAR-CONTENTS::$(unzip -l $(ls fabric-client/build/libs/*.jar | grep -v sources | head -1) | tail -n +4 | head -40 | tr '\n' ' ')" 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: jars-linux

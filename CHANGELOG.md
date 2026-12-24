@@ -4,6 +4,24 @@ All notable changes are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### v0.0.1-alpha (2026-12-24)
+
+- Multi-module build (:core :api :vulkan-bridge :fabric-client) compiles green
+  on CI with real Gradle 9.9.4 + fabric-loom-remap **1.20-SNAPSHOT** (plan's
+  2.0.0-alpha.9 does not resolve — corrected per CI evidence, V4-01).
+- Gradle runtime on JDK 25 (loom 1.20.2 requirement); bytecode target stays
+  Java 21 (--release 21) for Minecraft 1.21.11.
+- 51-class offline test suite (~6k assertions) runs in CI via harnessTest and
+  on all runners; ArchUnit anti-cheat rules enforce INV-01.
+- PITest moved out of the standard build (info.solidsoft.pitest 1.15.0 is
+  incompatible with Gradle 9) — release-gate job pending Gradle-9-compatible
+  plugin version (see docs/qa_metrics.md).
+- macOS ARM64 CI job is opt-in via the ENABLE_MACOS_CI repository variable
+  (free-plan macOS minute quota).
+- fabric-client jar bundles :core/:api/zstd-jni 1.6.0-2 via jar-in-jar; loader
+  >= 0.20.1; environment client-only.
+
 ### Added — Phase 0 (`v0.0.1-alpha`, plan V4.0)
 - M0.1: multi-project Gradle/Loom scaffold (`:core`, `:api`, `:vulkan-bridge`,
   `:fabric-client`), `net.fabricmc.fabric-loom-remap` for MC 1.21.11,
