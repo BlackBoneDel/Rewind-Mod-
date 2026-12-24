@@ -4,6 +4,7 @@ import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import org.junit.jupiter.api.Test;
 
+
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 /**
@@ -18,33 +19,37 @@ class ArchAntiCheatTest {
         return new ClassFileImporter().importPackages("dev.rewind");
     }
 
+    // Only production classes are constrained: the anti-cheat scanners and
+    // guard TESTS legitimately name the forbidden packages (they assert the
+    // ban). The source-level scan (SourceAntiCheatScanTest) mirrors this.
+
     @Test
     void noNetworkPacketInterception() {
         JavaClasses classes = importAll();
-        noClasses().should().dependOnClassesThat()
-                .resideInAnyPackage("io.netty..")
+        noClasses().that().haveSimpleNameNotEndingWith("Test").should()
+                .dependOnClassesThat().resideInAnyPackage("io.netty..").check(classes);
+        noClasses().that().haveSimpleNameNotEndingWith("Test").should()
+                .dependOnClassesThat().resideInAnyPackage("net.minecraft.network..")
                 .check(classes);
-        noClasses().should().dependOnClassesThat()
-                .resideInAnyPackage("net.minecraft.network..")
-                .check(classes);
-        noClasses().should().dependOnClassesThat()
+        noClasses().that().haveSimpleNameNotEndingWith("Test").should()
+                .dependOnClassesThat()
                 .haveNameMatching(".*(Connection|PacketDecoder|PacketEncoder|"
-                        + "ClientCommonPacketListenerImpl).*")
-                .check(classes);
+                        + "ClientCommonPacketListenerImpl).*").check(classes);
     }
 
     @Test
     void vulkanBridgeNeverTouchesOpenGL() {
         JavaClasses classes = importAll();
-        noClasses().should().dependOnClassesThat()
-                .resideInAnyPackage("org.lwjgl.opengl..")
+        noClasses().that().haveSimpleNameNotEndingWith("Test").should()
+                .dependOnClassesThat().resideInAnyPackage("org.lwjgl.opengl..")
                 .check(classes);
     }
 
     @Test
     void coreStaysPure() {
         JavaClasses classes = new ClassFileImporter().importPackages("dev.rewind.core");
-        noClasses().should().dependOnClassesThat()
+        noClasses().that().haveSimpleNameNotEndingWith("Test").should()
+                .dependOnClassesThat()
                 .resideInAnyPackage("net.minecraft..", "com.mojang..", "org.lwjgl..")
                 .check(classes);
     }
