@@ -74,17 +74,18 @@ human-made; no AI-generated images are shipped.
 1. Install **Fabric Loader >= 0.20.1** for Minecraft **1.21.11**.
 2. Drop the mod jar into `mods/`. (Fabric API recommended.)
 3. Have FFmpeg on `PATH`, or let the mod fetch a signed build on first use.
-4. Default keys: **F8** record, **F10** save shadow clip, **F9** editor
-   (all configurable).
+4. Default keys: **Shift+R** record, **F10** save shadow clip,
+   **Ctrl+Shift+E** editor (all configurable).
 
 ## Shortcuts
 
 | Key | Action |
 | :-- | :-- |
-| F8 | Start/stop recording |
+| Shift+R | Start/stop recording |
+| Shift+P | Pause/resume recording |
 | F10 | Save last N seconds (Shadow Rewind) |
-| F9 | Open editor |
 | M (in editor) | Drop marker at playhead |
+| Ctrl+Shift+E | Open gallery/editor |
 | F3+T | Reload resources (audio device re-engage after other mods yield) |
 
 ## Building

@@ -61,7 +61,8 @@ es hecho por humanos; no se envían imágenes generadas por IA.
 2. Copia el jar del mod a `mods/`.
 3. Ten FFmpeg en el `PATH`, o deja que el mod descargue una compilación
    firmada en el primer uso.
-4. Teclas: **F8** grabar, **F10** guardar clip de sombra, **F9** editor.
+4. Teclas: **Shift+R** grabar, **F10** guardar clip de sombra,
+   **Ctrl+Shift+E** editor (todas configurables).
 
 ## Documentación
 
