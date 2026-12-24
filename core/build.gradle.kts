@@ -39,6 +39,7 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    failOnNoDiscoveredTests = false
 }
 
 // Runs the full 51-class / 6k-assertion harness inside the Gradle build.

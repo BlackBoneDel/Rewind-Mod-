@@ -33,16 +33,15 @@ fi
 
 echo "== compiling main sources =="
 SRCS=$(find core/src/main/java api/src/main/java vulkan-bridge/src/main/java fabric-client/src/main/java -name '*.java')
-if [ "$JAVAC_CMD" != "javac" ]; then
-  # local ECJ path: add local stubs for fabric-loader API (CI uses the real loader)
-  SRCS="$SRCS $(find tools/localtest/src-fabric-stubs -name '*.java')"
-fi
+# harness-only stubs of the fabric-loader API (never shipped; CI's real build
+# resolves the actual loader through Loom)
+SRCS="$SRCS $(find tools/localtest/src-fabric-stubs -name '*.java')"
 SRCS="$SRCS tools/localtest/src/dev/rewind/test/*.java"
 # shellcheck disable=SC2086
 $JAVAC_CMD $JAVAC_ARGS -encoding UTF-8 -source 17 -target 17 -d "$OUT" $SRCS || exit 1
 
 echo "== compiling tests =="
-TSRCS=$(find core/src/test/java api/src/test/java tools/localtest/src -name '*Test.java' \
+TSRCS=$(find core/src/test/java api/src/test/java tools/localtest/src -name '*.java' \
   | grep -v '/arch/ArchAntiCheatTest.java')
 # shellcheck disable=SC2086
 $JAVAC_CMD $JAVAC_ARGS -encoding UTF-8 -source 17 -target 17 -cp "$OUT" -d "$OUT" $TSRCS || exit 1

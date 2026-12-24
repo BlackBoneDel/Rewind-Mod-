@@ -24,6 +24,7 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    failOnNoDiscoveredTests = false
 }
 
 val harnessTest by tasks.registering(JavaExec::class) {

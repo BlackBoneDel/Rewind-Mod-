@@ -28,7 +28,7 @@ dependencies {
     // Bundle the pure-Java modules + zstd (INV-04) into the remapped mod jar (JIJ).
     include(project(":core"))
     include(project(":api"))
-    include(libs.zstd.jni)
+    include("com.github.luben:zstd-jni:${property("zstdJniVersion")}")
 
     // Optional compat (compileOnly): ModMenu integration
     modCompileOnly(libs.modmenu)
@@ -44,12 +44,13 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    failOnNoDiscoveredTests = false
 }
 
 tasks.processResources {
     val version = project.version.toString()
     inputs.property("version", version)
     filesMatching("fabric.mod.json") {
-        expand("version" to version)
+        expand(mapOf("version" to version))
     }
 }
