@@ -39,6 +39,10 @@ tasks.withType<JavaCompile>().configureEach {
     options.release = 21
 }
 
+tasks.withType<Javadoc>().configureEach {
+    (options as CoreJavadocOptions).addStringOption("Xdoclint:none", "-quiet")
+}
+
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
     failOnNoDiscoveredTests = false

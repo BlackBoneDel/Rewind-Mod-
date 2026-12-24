@@ -19,6 +19,11 @@ tasks.withType<JavaCompile>().configureEach {
     options.release = 21
 }
 
+tasks.withType<Javadoc>().configureEach {
+    // internal pipeline docs are incomplete; javadoc must not fail builds
+    (options as CoreJavadocOptions).addStringOption("Xdoclint:none", "-quiet")
+}
+
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
     failOnNoDiscoveredTests = false

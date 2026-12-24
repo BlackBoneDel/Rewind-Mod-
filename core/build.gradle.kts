@@ -15,14 +15,22 @@ java {
 }
 
 // The dependency-free harness (dev.rewind.test.Case/Mini/TestMain) lives in
-// tools/localtest/src and is shared verbatim by Gradle and the offline ECJ runner.
+// tools/localtest/src and is shared verbatim by Gradle and the offline ECJ
+// runner. Fabric-client main sources compile into the TEST source set against
+// loader-API stubs (tools/localtest/src-fabric-stubs) so the planner/gate
+// tests can run on every platform without Loom — mirrors run_tests.sh.
 sourceSets.test {
     java.srcDir("../tools/localtest/src")
+    java.srcDir("../fabric-client/src/main/java")
+    java.srcDir("../tools/localtest/src-fabric-stubs")
 }
 
 dependencies {
     // INV-04: Zstd only for indexes/metadata/peaks/snapshots (V4-02: >= 1.6.0-2)
     implementation(libs.zstd.jni)
+
+    // :core tests also cover :api (ApiIsolationTest) and :fabric-client planners.
+    testImplementation(project(":api"))
 
     // Test-time only: ArchUnit guards (INV-01), jqwik fuzzing
     testImplementation(libs.archunit)
@@ -34,6 +42,11 @@ dependencies {
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.release = 21
+}
+
+tasks.withType<Javadoc>().configureEach {
+    // internal pipeline docs are incomplete; javadoc must not fail builds
+    (options as CoreJavadocOptions).addStringOption("Xdoclint:none", "-quiet")
 }
 
 tasks.withType<Test>().configureEach {

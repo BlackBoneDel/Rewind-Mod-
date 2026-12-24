@@ -23,7 +23,11 @@ jobs:
       - name: Build and test
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :core:build :api:build :vulkan-bridge:jar :fabric-client:build 2>&1 | tee /tmp/gradle.log
+          echo "JAVA_HOME=$JAVA_HOME"; java -version
+          ./gradlew -version
+          ./gradlew --no-daemon --stacktrace \
+            -Dorg.gradle.java.home="$JAVA_HOME" \
+            :core:build :api:build :vulkan-bridge:jar :fabric-client:build 2>&1 | tee /tmp/gradle.log
       - name: Emit Gradle failure tail as annotations (readable via API)
         if: failure()
         run: |
@@ -49,13 +53,16 @@ jobs:
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947 # v4
       - name: Pure-Java unit tests (paths with spaces + unicode exercise TempSweeper/SafeFileOps)
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :core:test :api:test 2>&1 | tee /tmp/gradle-win.log
+          echo "JAVA_HOME=$JAVA_HOME"; java -version
+          ./gradlew --no-daemon --stacktrace \
+            -Dorg.gradle.java.home="$JAVA_HOME" \
+            :core:test :api:test 2>&1 | tee /tmp/gradle-win.log
       - name: Emit Gradle failure tail as annotations (readable via API)
         if: failure()
         shell: bash
@@ -72,10 +79,14 @@ jobs:
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947 # v4
       - name: Pure-Java unit tests (VideoToolbox mapping paths exercised logically)
-        run: ./gradlew --no-daemon --stacktrace :core:test :api:test
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace \
+            -Dorg.gradle.java.home="$JAVA_HOME" \
+            :core:test :api:test 2>&1 | tee /tmp/gradle-mac.log
       - name: OpenGL 4.1 core ceiling note (C42)
         run: |
           echo "macOS ships OpenGL 4.1 core only; capture code must not require GL 4.5 DSA."
