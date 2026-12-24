@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "rewindanything",
+  "version": "${version}",
+  "name": "RewindAnything",
+  "description": "Client-side screen recorder with an integrated multi-track editor. OBS-style manual capture plus optional Shadow Rewind. Zero network packet interception, zero live freecam.",
+  "authors": ["RewindAnything Team"],
+  "contact": {
+    "homepage": "https://github.com/BlackBoneDel/Rewind-Mod-",
+    "issues": "https://github.com/BlackBoneDel/Rewind-Mod-/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/rewindanything/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.rewind.fabric.RewindAnythingClient"]
+  },
+  "depends": {
+    "fabric-api": "*",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "sodium": "*",
+    "iris": "*",
+    "lithium": "*",
+    "simple-voice-chat": "*",
+    "plasmovoice": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://github.com/BlackBoneDel/Rewind-Mod-/discussions"
+      }
+    },
+    "rewindanything": {
+      "clientSideOnly": true,
+      "noNetworkPackets": true,
+      "shadowRewindDefault": false
+    }
+  }
+}
