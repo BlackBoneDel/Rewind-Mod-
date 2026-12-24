@@ -7,7 +7,7 @@ and reference the raw tool output.
 
 | Tag | core | api | Notes |
 | :-- | :--- | :-- | :---- |
-| local-ECJ harness | 51 classes / 5,969 assertions green | — | PITest runs under Gradle CI (see `:core:pitest`) |
+| v0.0.1-alpha | 51 classes / 5,969 assertions green (harnessTest) | green | PITest = dedicated release-gate job (Gradle-9 plugin compat pending) |
 
 Thresholds: `security` >= 90%, `archive/config/ring/recovery` >= 85%,
 `timeline/ffmpeg/audio` >= 80%. Surviving mutants in those packages must be
@@ -18,6 +18,15 @@ apply on Gradle 9.9.4 (`reporting.baseDir` removed in Gradle 9), so the
 mutation audit runs as a dedicated release-gate job with a verified Gradle-9
 compatible plugin version instead of the standard build. The gate is recorded
 in `docs/qa_checklist_v1.md` before any release tag.
+
+## CI status (2026-12-24)
+
+- `ci` on v0.0.1-alpha: **success** — build-linux (Gradle 9.9.4 + loom-remap
+  1.20-SNAPSHOT, JDK 25 runtime / Java 21 bytecode), windows unit tests,
+  Xvfb smoke gate, local harness with real ffmpeg, qa selftests. macOS job
+  opt-in via `ENABLE_MACOS_CI` repo variable (free-plan minute quota).
+- Release `v0.0.1-alpha` published with SHA256SUMS.txt; remapJar
+  double-build determinism verified in-pipeline.
 
 ## Stress battery (STR-01..STR-08)
 

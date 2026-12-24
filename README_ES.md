@@ -1,5 +1,9 @@
 # RewindAnything
 
+**[Descargar v0.0.1-alpha](https://github.com/BlackBoneDel/Rewind-Mod-/releases/tag/v0.0.1-alpha)** —
+jar del mod para Fabric `1.21.11` (incluye `:core`/`:api`/zstd vía
+jar-in-jar; loader >= 0.20.1).
+
 **Grabación de pantalla estilo OBS + editor estilo Lunar, dentro de Minecraft.**
 Mod de Fabric solo para el cliente en **Minecraft 1.21.11** — graba toda la
 pantalla (menús, otras ventanas, tu escritorio) y además una capa de escena
