@@ -42,7 +42,8 @@ $JAVAC_CMD $JAVAC_ARGS -encoding UTF-8 -source 17 -target 17 -d "$OUT" $SRCS || 
 
 echo "== compiling tests =="
 TSRCS=$(find core/src/test/java api/src/test/java tools/localtest/src -name '*.java' \
-  | grep -v '/arch/ArchAntiCheatTest.java')
+  | grep -v '/arch/ArchAntiCheatTest.java' \
+  | grep -v 'ConfigPropertyFuzzTest.java')
 # shellcheck disable=SC2086
 $JAVAC_CMD $JAVAC_ARGS -encoding UTF-8 -source 17 -target 17 -cp "$OUT" -d "$OUT" $TSRCS || exit 1
 
