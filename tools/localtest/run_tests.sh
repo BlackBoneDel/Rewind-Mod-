@@ -48,5 +48,10 @@ TSRCS=$(find core/src/test/java api/src/test/java tools/localtest/src -name '*.j
 $JAVAC_CMD $JAVAC_ARGS -encoding UTF-8 -source 17 -target 17 -cp "$OUT" -d "$OUT" $TSRCS || exit 1
 
 echo "== running harness =="
-"$JAVA_BIN" -cp "$OUT" dev.rewind.test.TestMain "$@"
-exit $?
+set -o pipefail
+"$JAVA_BIN" -cp "$OUT" dev.rewind.test.TestMain "$@" | tee /tmp/rewa_harness.log
+STATUS=$?
+# surface failures as check-run annotations (the only log channel some
+# environments can read)
+grep -E '^FAIL|^  \*' /tmp/rewa_harness.log | sed 's/^/::error::/' || true
+exit $STATUS
