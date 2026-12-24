@@ -6,11 +6,7 @@ plugins {
     `java-library`
 }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-}
+
 
 dependencies {
     // Isolated: VulkanMod compileOnly only (plan V4.0 §3.2). May not resolve in

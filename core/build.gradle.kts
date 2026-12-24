@@ -11,9 +11,6 @@ plugins {
 // Gradle 9.9.4 — reporting.baseDir was removed). See docs/qa_metrics.md.
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
     withSourcesJar()
 }
 
