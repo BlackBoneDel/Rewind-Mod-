@@ -5,7 +5,10 @@ import info.solidsoft.pitest.gradle.PitestPluginExtension
 
 plugins {
     `java-library`
-    alias(libs.plugins.pitest)
+    // PITest (STRONGER) is a release-audit tool, not a CI gate: the 1.15.x
+    // gradle plugin still references reporting.baseDir (removed in Gradle 9),
+    // so it is applied only when -PwithPitest is set. CI/test builds skip it.
+    alias(libs.plugins.pitest) apply false
 }
 
 java {
@@ -42,7 +45,7 @@ tasks.withType<Test>().configureEach {
     failOnNoDiscoveredTests = false
 }
 
-// Runs the full 51-class / 6k-assertion harness inside the Gradle build.
+// Runs the full 51-class / ~6k-assertion harness inside the Gradle build.
 val harnessTest by tasks.registering(JavaExec::class) {
     group = "verification"
     description = "Runs dev.rewind.test.TestMain (dependency-free harness)."
@@ -57,11 +60,14 @@ tasks.named("check") {
     dependsOn(harnessTest)
 }
 
-// PITest mutation testing (STRONGER). Thresholds live in docs/qa_metrics.md:
-// security >= 90%, archive/config/ring/recovery >= 85%, timeline/ffmpeg/audio >= 80%.
-configure<PitestPluginExtension> {
-    targetClasses = listOf("dev.rewind.core.*")
-    targetTests = listOf("dev.rewind.core.**.*Test")
-    mutators = setOf("STRONGER")
-    verbose = false
+if (providers.gradleProperty("withPitest").isPresent) {
+    apply(plugin = "info.solidsoft.pitest")
+    // Mutation thresholds live in docs/qa_metrics.md:
+    // security >= 90%, archive/config/ring/recovery >= 85%, timeline/ffmpeg/audio >= 80%.
+    configure<PitestPluginExtension> {
+        targetClasses = listOf("dev.rewind.core.*")
+        targetTests = listOf("dev.rewind.core.**.*Test")
+        mutators = setOf("STRONGER")
+        verbose = false
+    }
 }
