@@ -3,8 +3,6 @@
  *
  * V4-01: obfuscated target 1.21.11 => `net.fabricmc.fabric-loom-remap` with
  * loom.officialMojangMappings(), modImplementation and remapJar.
- * This module requires maven.fabricmc.net access; in restricted sandboxes the
- * Loom plugin may fail to resolve. :core/:api remain dependency-free and always build.
  */
 plugins {
     id("net.fabricmc.fabric-loom-remap")
@@ -27,6 +25,11 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":api"))
 
+    // Bundle the pure-Java modules + zstd (INV-04) into the remapped mod jar (JIJ).
+    include(project(":core"))
+    include(project(":api"))
+    include(libs.zstd.jni)
+
     // Optional compat (compileOnly): ModMenu integration
     modCompileOnly(libs.modmenu)
 
@@ -41,4 +44,12 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+}
+
+tasks.processResources {
+    val version = project.version.toString()
+    inputs.property("version", version)
+    filesMatching("fabric.mod.json") {
+        expand("version" to version)
+    }
 }

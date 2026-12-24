@@ -1,7 +1,6 @@
 package dev.rewind.test;
 
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -46,18 +45,13 @@ public final class TestMain {
                 continue;
             }
             try {
-                Object instance = c.getDeclaredConstructor().newInstance();
-                if (instance instanceof Case kase) {
-                    kase.run();
-                    passed++;
-                    System.out.println("PASS " + c.getName());
-                } else {
-                    // support classes with a public void run() too
-                    Method m = c.getMethod("run");
-                    m.invoke(instance);
-                    passed++;
-                    System.out.println("PASS " + c.getName());
+                if (!Case.class.isAssignableFrom(c)) {
+                    continue; // non-harness *Test classes (JUnit/ArchUnit) are not run here
                 }
+                Object instance = c.getDeclaredConstructor().newInstance();
+                ((Case) instance).run();
+                passed++;
+                System.out.println("PASS " + c.getName());
             } catch (Throwable t) {
                 failed++;
                 failures.add(c.getName() + " -> " + t);

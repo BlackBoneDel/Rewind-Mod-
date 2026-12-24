@@ -17,7 +17,6 @@ import csv
 import json
 import subprocess
 import sys
-from statistics import quantiles
 
 
 def frametimes_from_video(path: str) -> list[float]:
@@ -40,14 +39,31 @@ def frametimes_from_csv(path: str) -> list[float]:
 
 
 def pct(values: list[float], p: float) -> float:
-    return quantiles(values, n=100)[p - 1] if len(values) >= 4 else values[0]
+    """Nearest-rank percentile (deterministic, no statistics dependency)."""
+    if not values:
+        raise ValueError("empty series")
+    ordered = sorted(values)
+    idx = max(0, min(len(ordered) - 1, -(-p * len(ordered) // 100) - 1))
+    return ordered[idx]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="RewindAnything frametime comparator")
     ap.add_argument("--video", help="baseline.mp4,recorded.mp4")
     ap.add_argument("--frames-csv", help="baseline.csv,recorded.csv")
+    ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
+    if args.selftest:
+        base = [16.67] * 100
+        rec = [17.00] * 90 + [20.00] * 10
+        drop = (sum(rec) / len(rec) - sum(base) / len(base)) / (sum(base) / len(base)) * 100
+        overhead = pct(rec, 95) - pct(base, 95)
+        ok = abs(drop - 3.779) < 0.01 and abs(overhead - 3.33) < 0.01 and pct(base, 50) == 16.67
+        print(json.dumps({"drop_pct": round(drop, 3), "p95_overhead_ms": round(overhead, 3),
+                          "verdict": "PASS" if ok else "FAIL"}))
+        return 0 if ok else 1
+    if not args.video and not args.frames_csv:
+        ap.error("provide --video or --frames-csv (or use --selftest)")
 
     if args.video:
         base, rec = (frametimes_from_video(p) for p in args.video.split(","))

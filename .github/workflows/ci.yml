@@ -104,4 +104,4 @@ jobs:
       - name: Client screen smoke (TC-F0-M4 smoke runner)
         run: python3 tools/qa/xvfb_smoke.py --env-check
       - name: ApplyBlur double-call probe (pure layer, M0.4)
-        run: tools/localtest/run_tests.sh --only ui.ui.ScreenSmokeProbeTest
+        run: tools/localtest/run_tests.sh --only ScreenSmokeProbeTest

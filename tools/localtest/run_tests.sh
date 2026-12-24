@@ -10,7 +10,7 @@ set -u
 cd "$(dirname "$0")/../.." || exit 1
 ROOT="$PWD"
 OUT="tools/localtest/build"
-BIN="tools/localtest/bin"
+BIN="tools/localtest/vendor"
 rm -rf "$OUT"; mkdir -p "$OUT"
 
 JAVA_BIN="java"

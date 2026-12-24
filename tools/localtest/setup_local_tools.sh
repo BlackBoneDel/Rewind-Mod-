@@ -13,11 +13,11 @@
 #      locally; GitHub Actions runs the REAL javac 21 build.
 #   3. ffmpeg/ffprobe via the pypi package imageio-ffmpeg (bundled static build).
 #
-# Everything this script downloads goes to tools/localtest/bin (gitignored).
+# Everything this script downloads goes to tools/localtest/vendor (gitignored).
 set -eu
 cd "$(dirname "$0")/../.." || exit 1
 ROOT="$PWD"
-BIN="$ROOT/tools/localtest/bin"
+BIN="$ROOT/tools/localtest/vendor"
 mkdir -p "$BIN"
 
 # 1. JRE
@@ -26,14 +26,14 @@ if ! python3 -c "import jdk4py" 2>/dev/null; then
 fi
 python3 -c 'from jdk4py import JAVA; print("JRE:", JAVA)'
 
-# 2. ECJ
+# 2. ECJ (sparse git clone: fetches only the ~3 MB jar blob, not the whole repo)
 if [ ! -f "$BIN/ecj-3.33.0.jar" ]; then
   TMP="$(mktemp -d)"
   trap 'rm -rf "$TMP"' EXIT
-  echo "downloading vendored ECJ jar via codeload.github.com ..."
-  curl -sL -o "$TMP/repo.tgz" "https://codeload.github.com/luckyx7/Teedy/tar.gz/refs/heads/master"
-  tar -xzf "$TMP/repo.tgz" -C "$TMP" "Teedy-master/.m2/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar"
-  cp "$TMP/Teedy-master/.m2/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar" "$BIN/"
+  echo "fetching vendored ECJ jar via sparse clone of github.com/luckyx7/Teedy ..."
+  git clone --depth 1 --filter=blob:none --no-checkout https://github.com/luckyx7/Teedy.git "$TMP/repo"
+  git -C "$TMP/repo" checkout HEAD -- .m2/org/eclipse/jdt/ecj/3.33.0
+  cp "$TMP/repo/.m2/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar" "$BIN/"
 fi
 echo "ECJ: $BIN/ecj-3.33.0.jar"
 

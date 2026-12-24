@@ -15,7 +15,7 @@ runs/
 fabric-client/run/
 
 # Local test toolchain (never commit binaries)
-tools/localtest/bin/
+tools/localtest/build/
 *.class
 
 # OS

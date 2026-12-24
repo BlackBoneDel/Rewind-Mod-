@@ -63,11 +63,25 @@ def slope_pct_per_hour(series: list[int], window: int = 20) -> float:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="RewindAnything GC leak audit")
-    ap.add_argument("--log", required=True, help="JVM -Xlog:gc* output")
+    ap.add_argument("--log", help="JVM -Xlog:gc* output")
+    ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--window", type=int, default=20)
     ap.add_argument("--max-growth-pct-hour", type=float, default=1.0,
                     help="linear growth tolerance %%/h (0 == flat)")
     args = ap.parse_args()
+
+    if args.selftest:
+        flat = [to_bytes("64M")] * 30
+        ramp = [to_bytes("64M") + i * to_bytes("1M") for i in range(30)]
+        flat_growth = slope_pct_per_hour(flat, 20)
+        ramp_growth = slope_pct_per_hour(ramp, 20)
+        ok = abs(flat_growth) < 0.001 and ramp_growth > 50.0 and to_bytes("2G") == 2 * 1024**3
+        print(json.dumps({"flat_pct_hour": round(flat_growth, 4),
+                          "ramp_pct_hour": round(ramp_growth, 2),
+                          "verdict": "PASS" if ok else "FAIL"}))
+        return 0 if ok else 1
+    if not args.log:
+        ap.error("--log is required (or use --selftest)")
 
     heap = after_full_gc_series(args.log)
     if len(heap) < args.window:
