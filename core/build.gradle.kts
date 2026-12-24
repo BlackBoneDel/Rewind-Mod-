@@ -22,6 +22,7 @@ java {
 sourceSets.test {
     java.srcDir("../tools/localtest/src")
     java.srcDir("../fabric-client/src/main/java")
+    java.srcDir("../vulkan-bridge/src/main/java")
     java.srcDir("../tools/localtest/src-fabric-stubs")
 }
 
