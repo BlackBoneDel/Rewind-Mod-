@@ -165,8 +165,15 @@ public final class ConfigSanitizer {
         if (c.contains("..") || c.contains("\0") || c.startsWith("~")) {
             return false;
         }
-        // absolute candidates must land inside the authorized root; relative
-        // candidates are resolved against it
+        // relative candidates are resolved against the authorized root before
+        // the containment check (documented contract; traversal/NUL/~ already
+        // rejected above, so the resolved path cannot escape the root)
+        boolean absolute = c.startsWith("/") || c.equals(r)
+                || (c.length() >= 3 && Character.isLetter(c.charAt(0)) && c.charAt(1) == ':');
+        if (!absolute) {
+            c = (r.endsWith("/") ? r : r + "/") + c;
+        }
+        // absolute candidates must land inside the authorized root
         return c.equals(r) || c.startsWith(r.endsWith("/") ? r : r + "/");
     }
 
