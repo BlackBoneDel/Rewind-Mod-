@@ -3,8 +3,10 @@
 
 [versions]
 minecraft = "1.21.11"
-# V4-01: real Loom plugin id for obfuscated targets (1.21.11)
-fabricLoomRemap = "2.0.0-alpha.9"
+# V4-01 (corrected by CI evidence): plugin id confirmed; the plan's
+# 2.0.0-alpha.9 version does not resolve — FabricMC's official example mod for
+# 1.21.11 pins 1.20-SNAPSHOT, which we adopt verbatim.
+fabricLoomRemap = "1.20-SNAPSHOT"
 fabricLoader = "0.20.1"
 fabricApi = "0.141.6+1.21.11"
 

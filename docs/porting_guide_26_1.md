@@ -10,7 +10,7 @@ For the unobfuscated **26.1+** line a separate module `:fabric-26-1` ports
 | Aspect | 1.21.11 (today) | 26.1+ |
 | :-- | :-- | :-- |
 | Loom plugin id | `net.fabricmc.fabric-loom-remap` | `net.fabricmc.fabric-loom` |
-| Loom / Gradle | 2.0.0-alpha.9 / 9.x | 1.15+ / Gradle 9.4+ |
+| Loom / Gradle | **1.20-SNAPSHOT** (CI-verified; plan's 2.0.0-alpha.9 does not resolve) / 9.9.4 | 1.15+ / Gradle 9.4+ |
 | JVM | 21 | **25** (Gradle JVM minimum) |
 | Dependency scope | `modImplementation` | `implementation` |
 | Packaging | `remapJar` | `jar` |
