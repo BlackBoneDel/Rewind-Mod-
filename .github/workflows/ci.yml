@@ -95,6 +95,9 @@ jobs:
 
   test-macos-arm64:
     name: unit tests (macos-14, Apple Silicon)
+    # macOS minutes bill at 10x on the free plan; when the quota is exhausted
+    # GitHub cancels the job at start. It must never block the pipeline.
+    continue-on-error: true
     runs-on: macos-14
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
