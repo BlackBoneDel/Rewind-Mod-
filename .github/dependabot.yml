@@ -1,0 +1,25 @@
+# INV-10 / C49: automated dependency and Actions updates.
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "BlackBoneDel"
+    labels:
+      - "dependencies"
+    # V4-02: never downgrade below the patched zstd-jni
+    ignore:
+      - dependency-name: "com.github.luben:zstd-jni"
+        versions: ["< 1.6.0-2"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "ci"

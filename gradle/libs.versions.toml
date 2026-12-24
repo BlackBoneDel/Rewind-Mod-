@@ -1,0 +1,54 @@
+# RewindAnything version catalog — verified December 2026 (plan V4.0, finding V4-03).
+# All versions below were cross-checked against Modrinth / GitHub releases for MC 1.21.11.
+
+[versions]
+minecraft = "1.21.11"
+# V4-01: real Loom plugin id for obfuscated targets (1.21.11)
+fabricLoomRemap = "2.0.0-alpha.9"
+fabricLoader = "0.20.1"
+fabricApi = "0.141.6+1.21.11"
+
+# V4-02: zstd-jni >= 1.6.0-2 patches CVE-2026-150715 (loadDict native leak)
+# and CVE-2026-90852 (use-after-free). Never lower this.
+zstdJni = "1.6.0-2"
+
+junit = "5.10.2"
+archunit = "1.3.0"
+jqwik = "1.9.0"
+pitestGradle = "1.15.0"
+pitest = "1.17.0"
+
+# Compat matrix (compileOnly / test only — never bundled)
+sodium = "mc1.21.11-0.8.14-fabric"
+lithium = "mc1.21.11-0.21.4-fabric"
+iris = "1.10.8+1.21.11-fabric"
+vulkanmod = "0.6.7+1.21.11"
+simpleVoiceChat = "fabric-1.21.11-2.6.10"
+plasmoVoice = "fabric-1.21.11-2.1.11"
+modmenu = "17.0.1-beta.1"
+
+# External tool (never bundled — INV-05). LGPL channel recommended.
+ffmpeg = "9.1"
+
+[libraries]
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabricLoader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabricApi" }
+zstd-jni = { module = "com.github.luben:zstd-jni", version.ref = "zstdJni" }
+
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" }
+archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+jqwik = { module = "net.jqwik:jqwik", version.ref = "jqwik" }
+
+sodium = { module = "maven.modrinth:sodium", version.ref = "sodium" }
+lithium = { module = "maven.modrinth:lithium", version.ref = "lithium" }
+iris = { module = "maven.modrinth:iris", version.ref = "iris" }
+vulkanmod = { module = "maven.modrinth:vulkanmod", version.ref = "vulkanmod" }
+simple-voice-chat = { module = "maven.modrinth:simple-voice-chat", version.ref = "simpleVoiceChat" }
+plasmo-voice = { module = "maven.modrinth:plasmo-voice", version.ref = "plasmoVoice" }
+modmenu = { module = "maven.modrinth:modmenu", version.ref = "modmenu" }
+
+[plugins]
+fabric-loom-remap = { id = "net.fabricmc.fabric-loom-remap", version.ref = "fabricLoomRemap" }
+pitest = { id = "info.solidsoft.pitest", version.ref = "pitestGradle" }
+gradle-license-report = { id = "com.github.jk1.dependency-license-report", version = "2.9" }

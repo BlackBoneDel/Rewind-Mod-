@@ -1,0 +1,48 @@
+RewindAnything — third-party notices
+====================================
+
+This project is licensed under the MIT License (see LICENSE).
+
+Runtime dependencies
+--------------------
+* com.github.luben:zstd-jni (>= 1.6.0-2) — BSD 2-Clause.
+  https://github.com/luben/zstd-jni — used only for indexes, extended
+  metadata, audio waveforms (peaks) and .rwa-scene snapshots (INV-04).
+  Dictionary sharing is never used on untrusted inputs.
+
+External tool (never bundled, downloaded on demand, opt-in)
+-----------------------------------------------------------
+* FFmpeg 9.1 (2026-11-20 branch) — dual-channel policy (INV-05):
+  - Channel "LGPL_RECOMMENDED": BtbN/FFmpeg-Builds, variant **lgpl**
+    (no libx264/libx265; hardware encoders or libopenh264).
+  - Channel "GPL_FULL" (explicit user choice): gyan.dev
+    `release-essentials` (mirror: GyanD/codexffmpeg, UCRT64 toolchain,
+    Windows 10+) or BtbN gpl builds (libx264/libx265/libsvtav1).
+  - The "nonfree" builds (fdk-aac) are NEVER offered or downloaded.
+  - Downloads are verified with an Ed25519-signed ffmpeg_manifest.json
+    plus a per-file SHA-256. Source links:
+    https://ffmpeg.org/download.html
+    https://github.com/BtbN/FFmpeg-Builds
+    https://www.gyan.dev/ffmpeg/builds/
+  - Every FFmpeg invocation launched by RewindAnything is forced to
+    `-protocol_whitelist file,pipe` (ConfigSanitizer), because recent
+    gyan.dev builds embed libcurl (November 2026, V4-04).
+
+Fonts (Phase 3, packaged under the SIL Open Font License)
+---------------------------------------------------------
+* Inter — SIL Open Font License 1.1 (OFL.txt included next to the font).
+* Noto Sans — SIL Open Font License 1.1 (OFL.txt included next to the font).
+  Used only for timeline overlays via FFmpeg `fontfile=`.
+
+Inspiration, zero code reuse (clean-room, INV-05 / V4-06)
+---------------------------------------------------------
+* LunarClient/ReplayMod-new is GPL-3.0 — NO code was copied or translated.
+* LunarClient/ReplayModMixins is MIT but coupled to Lunar private APIs — NO
+  code was copied. RewindAnything is written from scratch (MIT) and never
+  touches net.minecraft.network.* or io.netty.* (INV-01).
+
+Images and media
+----------------
+All icons, banners and screenshots shipped with RewindAnything (including the
+Modrinth page assets) are created by humans or captured directly from the
+game. No generative-AI imagery is used (Modrinth 2026 rule 6.2, INV-10).

@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local run dirs
+run/
+runs/
+fabric-client/run/
+
+# Local test toolchain (never commit binaries)
+tools/localtest/bin/
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime artifacts of the mod itself
+*.rwa
+*.rwa-dir/
+*.rwa-proj
+*.rwa-proj.bak.*
+temp/

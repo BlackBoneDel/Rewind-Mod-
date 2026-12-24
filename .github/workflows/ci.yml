@@ -1,0 +1,107 @@
+# RewindAnything CI — all actions pinned by FULL commit SHA (INV-10 / C49).
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  build-linux:
+    name: build + tests (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947 # v4
+        with:
+          cache-read-only: false
+      - name: Build and test
+        run: ./gradlew --no-daemon --stacktrace :core:build :api:build :vulkan-bridge:jar :fabric-client:build
+      - name: Reproducibility probe (TC-F0-M1-01)
+        run: ./gradlew --no-daemon :core:jar :api:jar --rerun-tasks
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: jars-linux
+          path: |
+            core/build/libs/*.jar
+            api/build/libs/*.jar
+            fabric-client/build/libs/*.jar
+          if-no-files-found: warn
+
+  test-windows:
+    name: unit tests (windows-latest)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947 # v4
+      - name: Pure-Java unit tests (paths with spaces + unicode exercise TempSweeper/SafeFileOps)
+        run: ./gradlew --no-daemon --stacktrace :core:test :api:test
+
+  test-macos-arm64:
+    name: unit tests (macos-14, Apple Silicon)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947 # v4
+      - name: Pure-Java unit tests (VideoToolbox mapping paths exercised logically)
+        run: ./gradlew --no-daemon --stacktrace :core:test :api:test
+      - name: OpenGL 4.1 core ceiling note (C42)
+        run: |
+          echo "macOS ships OpenGL 4.1 core only; capture code must not require GL 4.5 DSA."
+          echo "Verified by contract tests in :core (ResolutionAdapter / FramePacer) and the GL profile doc."
+
+  local-harness-and-audit:
+    name: local harness (tests + repo audit + ffmpeg integration)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Ensure ffmpeg + ffprobe present (real integration level 4)
+        run: |
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          ffmpeg -version | head -n 2
+      - name: Run dependency-free test harness + repo audit + FFmpeg integration
+        run: tools/localtest/run_tests.sh
+
+  qa-scripts:
+    name: tools/qa python kit self-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - run: python3 tools/qa/sync_probe.py --selftest
+      - run: python3 tools/qa/fps_compare.py --selftest
+      - run: python3 tools/qa/gc_audit.py --selftest
+      - run: python3 tools/qa/xvfb_smoke.py --selftest
+
+  smoke-xvfb:
+    name: client smoke (Xvfb harness, honest gate)
+    runs-on: ubuntu-latest
+    needs: build-linux
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Client screen smoke (TC-F0-M4 smoke runner)
+        run: python3 tools/qa/xvfb_smoke.py --env-check
+      - name: ApplyBlur double-call probe (pure layer, M0.4)
+        run: tools/localtest/run_tests.sh --only ui.ui.ScreenSmokeProbeTest

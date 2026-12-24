@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a crash, glitch or wrong behavior in RewindAnything.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing RewindAnything! Please attach the **anonymized
+        diagnostic bundle** (`Diagnostics > Copy diagnostic bundle`), never raw
+        recordings. The bundle never contains IPs, usernames or paths.
+  - type: input
+    id: version
+    attributes:
+      label: RewindAnything version
+      placeholder: "v0.1.0-mvp"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 10/11
+        - Linux (native)
+        - Linux (Flatpak sandbox)
+        - Linux (Steam Deck)
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+    validations:
+      required: true
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: Graphics stack
+      options:
+        - Vanilla OpenGL
+        - Sodium
+        - Sodium + Iris (shaders)
+        - VulkanMod
+        - Other / unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Enable Shadow Rewind ... 2. Press F10 ... "
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostic bundle / log excerpt
+      placeholder: "Paste the anonymized bundle here"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirms
+    attributes:
+      label: Confirmations
+      options:
+        - label: I confirm this happened without any illegal client modification (no kill-aura/X-Ray).
+        - label: I confirm I am not asking to record other players' private content without consent.
