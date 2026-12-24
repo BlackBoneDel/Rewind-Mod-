@@ -34,6 +34,17 @@ jobs:
           grep -aE "\.java:[0-9]+: error:|symbol:|location:|Caused by:|> Task.*FAILED" /tmp/gradle.log \
             | grep -av "Note:" | sort -u | head -50 | cut -c1-230 > /tmp/tail.txt || true
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/tail.txt
+      - name: Emit JUnit failures as annotations
+        if: failure()
+        shell: bash
+        run: |
+          for f in core/build/test-results/test/*.xml api/build/test-results/test/*.xml; do
+            [ -f "$f" ] || continue
+            sed -n 's/.*<testcase name="\([^"]*\)" classname="\([^"]*\)".*/CASE \2.\1/p' "$f"
+            sed -n 's/.*<failure message="\([^"]*\)".*/REASON \1/p' "$f"
+          done | sort -u | head -45 | cut -c1-230 > /tmp/junit.txt || true
+          while IFS= read -r line; do echo "::error::$line"; done < /tmp/junit.txt
+
       - name: Reproducibility probe (TC-F0-M1-01)
         run: ./gradlew --no-daemon :core:jar :api:jar --rerun-tasks
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -70,6 +81,17 @@ jobs:
           grep -aE "\.java:[0-9]+: error:|symbol:|location:|Caused by:|> Task.*FAILED" /tmp/gradle-win.log \
             | grep -av "Note:" | sort -u | head -50 | cut -c1-230 > /tmp/tail.txt || true
           while IFS= read -r line; do echo "::error::$line"; done < /tmp/tail.txt
+      - name: Emit JUnit failures as annotations
+        if: failure()
+        shell: bash
+        run: |
+          for f in core/build/test-results/test/*.xml api/build/test-results/test/*.xml; do
+            [ -f "$f" ] || continue
+            sed -n 's/.*<testcase name="\([^"]*\)" classname="\([^"]*\)".*/CASE \2.\1/p' "$f"
+            sed -n 's/.*<failure message="\([^"]*\)".*/REASON \1/p' "$f"
+          done | sort -u | head -45 | cut -c1-230 > /tmp/junit.txt || true
+          while IFS= read -r line; do echo "::error::$line"; done < /tmp/junit.txt
+
 
   test-macos-arm64:
     name: unit tests (macos-14, Apple Silicon)
