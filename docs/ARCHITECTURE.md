@@ -20,6 +20,19 @@ The dependency arrows are enforced at CI time by `ArchAntiCheatTest`
 forbidden class names. The ArchUnit matchers are **anchored** regexes — do
 not widen them.
 
+### Plan-name mapping (audit decisions, 2026-12-24)
+
+The master plan names a few classes that resolve to existing components;
+these decisions are final for v0.x:
+
+* **ProcessSupervisor** → implemented as `core/…/ffmpeg/ManagedFfmpegProcess`
+  (process lifecycle, `q`-stop graceful stop, pid files for orphan reaping,
+  graceful→destroy→destroyForcibly escalation). No separate class is planned.
+* **InputActionRouter** → **deferred to v1.4** by the plan itself. The
+  current keybind wiring lives in the fabric-client entrypoint; when the
+  router arrives it must sit behind `PlatformRenderAdapter` like the rest
+  of the input surface.
+
 ## 2. Client-only, no-network contract
 
 `fabric.mod.json` declares `"environment": "client"`, a `clientSideOnly`
