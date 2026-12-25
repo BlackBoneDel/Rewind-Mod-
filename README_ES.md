@@ -1,6 +1,6 @@
 # RewindAnything
 
-**[Descargar v0.0.1-alpha](https://github.com/BlackBoneDel/Rewind-Mod-/releases/tag/v0.0.1-alpha)** —
+**[Descargar v0.0.2-alpha](https://github.com/BlackBoneDel/Rewind-Mod-/releases/tag/v0.0.2-alpha)** —
 jar del mod para Fabric `1.21.11` (incluye `:core`/`:api`/zstd vía
 jar-in-jar; loader >= 0.20.1).
 
