@@ -5,6 +5,30 @@ All notable changes are documented here. Format based on
 
 ## [Unreleased]
 
+### v0.0.2-alpha (2026-12-24) — plan-conformance audit
+
+- Full re-audit against master plan V4.0: all plan-named classes now exist —
+  `FfmpegDownloader` (consent-gated, Ed25519-signed manifest, SHA-256,
+  atomic install, nonfree always rejected), `RenderQueueManager` (sequential
+  queue, HW→CPU fallback, per-job isolation), `ProxySpec` (360p LOW / 540p,
+  GOP 15, ultrafast), `TestMediaGenerator` (deterministic WAV/PPM/NV12),
+  `ColorContrastMath` (WCAG AA, colorblind palettes).
+- Audit decisions documented (`docs/ARCHITECTURE.md`): ProcessSupervisor ≡
+  `ManagedFfmpegProcess`; InputActionRouter deferred to v1.4 per plan.
+- README keybinds aligned to plan defaults (Shift+R / Shift+P / F10 / M /
+  Ctrl+Shift+E) — F8/F9 contradicted plan, code comments and lang files.
+- `docs/ARCHITECTURE.md` created (was referenced but missing);
+  `docs/MODRINTH_PAGE.md` store-page draft (ES/EN).
+- Fixed real bug found by new jqwik property fuzzing:
+  `ConfigSanitizer.isInsideDirectory` now resolves relative candidates
+  against the authorized root as its contract states.
+- Level-4 integration: real-ffmpeg .mkv mux with bt709/tv tags asserted on
+  ffprobe output (runs in CI, skips locally without ffmpeg).
+- CI hardening: client-smoke job pins temurin 21 (default image JDK could
+  not compile -source 17); harness FAIL lines surface as ::error::
+  annotations; de-flaked `ManagedFfmpegProcessTest` with a sleep child.
+- Local harness: 57 classes / 6,038 assertions green (was 51 / 5,969).
+
 ### v0.0.1-alpha (2026-12-24)
 
 - Multi-module build (:core :api :vulkan-bridge :fabric-client) compiles green
